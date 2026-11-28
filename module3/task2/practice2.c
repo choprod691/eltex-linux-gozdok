@@ -71,7 +71,7 @@ static key_t make_key(void)
 // подключение к существующей очереди (для издателя и подписчика)
 static int connect_queue(void)
 {
-    int msqid = msgget(make_key(), 0600);   // без IPC_CREAT: брокер должен быть
+    int msqid = msgget(make_key(), 0600);   // без IPC_CREAT (брокер должен существовать)
     if (msqid == -1) {
         if (errno == ENOENT)
             fprintf(stderr, "Брокер не запущен (очереди нет). Сначала запустите -b.\n");
@@ -133,11 +133,11 @@ static int parse_message(char *text, char **cmd, long *pid, char **topic, char *
     char *end = NULL;
     *pid = strtol(p1 + 1, &end, 10);
     if (end == p1 + 1 || *end != '\0' || *pid <= 0)
-        return -1;                    /* PID должен быть положительным числом */
+        return -1;                    // PID должен быть положительным
 
     *topic = p2 + 1;
 
-    // у send тема заканчивается переводом строки, дальше — полезная нагрузка
+    // у send тема заканчивается переводом строки
     char *newline = strchr(*topic, '\n');
     if (newline != NULL) {
         *newline = '\0';
