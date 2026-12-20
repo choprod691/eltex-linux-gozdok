@@ -1,0 +1,29 @@
+R6#show ip route
+Codes: C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     10.0.0.0/24 is subnetted, 14 subnets
+O IA    10.40.38.0 [110/3] via 10.30.67.7, 01:20:31, FastEthernet2/0
+                   [110/3] via 10.30.26.2, 01:20:31, FastEthernet0/0
+O IA    10.20.23.0 [110/2] via 10.30.26.2, 01:21:31, FastEthernet0/0
+C       10.30.26.0 is directly connected, FastEthernet0/0
+O E2    10.10.15.0 [110/100] via 10.30.26.2, 00:10:49, FastEthernet0/0
+O IA    10.20.12.0 [110/2] via 10.30.26.2, 01:20:31, FastEthernet0/0
+O IA    10.20.13.0 [110/3] via 10.30.67.7, 01:20:31, FastEthernet2/0
+                   [110/3] via 10.30.26.2, 01:20:33, FastEthernet0/0
+O E2    10.10.45.0 [110/100] via 10.30.26.2, 00:10:51, FastEthernet0/0
+O       10.30.37.0 [110/2] via 10.30.67.7, 01:21:33, FastEthernet2/0
+C       10.30.67.0 is directly connected, FastEthernet2/0
+O E2    10.10.141.0 [110/100] via 10.30.26.2, 00:10:51, FastEthernet0/0
+O E2    10.10.152.0 [110/100] via 10.30.26.2, 00:10:52, FastEthernet0/0
+O IA    10.40.185.0 [110/4] via 10.30.67.7, 00:10:52, FastEthernet2/0
+                    [110/4] via 10.30.26.2, 00:10:52, FastEthernet0/0
+C       10.30.163.0 is directly connected, FastEthernet1/0
+O       10.30.174.0 [110/2] via 10.30.67.7, 01:21:36, FastEthernet2/0

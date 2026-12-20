@@ -1,0 +1,105 @@
+R2#show running-config
+Building configuration...
+
+Current configuration : 1181 bytes
+!
+version 12.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+memory-size iomem 5
+no ip icmp rate-limit unreachable
+!
+!
+ip cef
+no ip domain lookup
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip tcp synwait-time 5
+!
+!
+!
+interface FastEthernet0/0
+ description to-L2SW (trunk)
+ no ip address
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/0.12
+ description to-R1 (VLAN 12)
+ encapsulation dot1Q 12
+ ip address 10.20.12.2 255.255.255.0
+ ip ospf 1 area 0
+!
+interface FastEthernet0/0.23
+ description to-R3 (VLAN 23)
+ encapsulation dot1Q 23
+ ip address 10.20.23.2 255.255.255.0
+ ip ospf 1 area 0
+!
+interface FastEthernet1/0
+ description to-R6
+ ip address 10.30.26.2 255.255.255.0
+ ip ospf 1 area 2
+ duplex auto
+ speed auto
+!
+!
+router ospf 1
+ router-id 2.2.2.2
+ log-adjacency-changes
+!
+no ip http server
+ip forward-protocol nd
+!
+!
+!
+no cdp log mismatch duplex
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ login
+!
+!
+end

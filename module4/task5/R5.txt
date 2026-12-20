@@ -1,0 +1,100 @@
+R5#show running-config
+Building configuration...
+
+Current configuration : 1044 bytes
+!
+version 12.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R5
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+memory-size iomem 5
+no ip icmp rate-limit unreachable
+!
+!
+ip cef
+no ip domain lookup
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip tcp synwait-time 5
+!
+!
+!
+interface FastEthernet0/0
+ description to-PC2
+ ip address 10.10.152.5 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ description to-R4
+ ip address 10.10.45.5 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface FastEthernet2/0
+ description to-R1
+ ip address 10.10.15.5 255.255.255.0
+ duplex auto
+ speed auto
+!
+!
+router rip
+ version 2
+ passive-interface FastEthernet0/0
+ network 10.0.0.0
+ no auto-summary
+!
+no ip http server
+ip forward-protocol nd
+!
+!
+!
+no cdp log mismatch duplex
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ login
+!
+!
+end

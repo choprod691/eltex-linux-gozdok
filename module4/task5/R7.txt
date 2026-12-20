@@ -1,0 +1,102 @@
+R7#show running-config
+Building configuration...
+
+Current configuration : 1097 bytes
+!
+version 12.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R7
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+memory-size iomem 5
+no ip icmp rate-limit unreachable
+!
+!
+ip cef
+no ip domain lookup
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip tcp synwait-time 5
+!
+!
+!
+interface FastEthernet0/0
+ description to-R3
+ ip address 10.30.37.7 255.255.255.0
+ ip ospf 1 area 2
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ description to-PC4
+ ip address 10.30.174.7 255.255.255.0
+ ip ospf 1 area 2
+ duplex auto
+ speed auto
+!
+interface FastEthernet2/0
+ description to-R6
+ ip address 10.30.67.7 255.255.255.0
+ ip ospf 1 area 2
+ duplex auto
+ speed auto
+!
+!
+router ospf 1
+ router-id 7.7.7.7
+ log-adjacency-changes
+ passive-interface FastEthernet1/0
+!
+no ip http server
+ip forward-protocol nd
+!
+!
+!
+no cdp log mismatch duplex
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ login
+!
+!
+end

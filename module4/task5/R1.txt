@@ -1,0 +1,114 @@
+R1#show running-config
+Building configuration...
+
+Current configuration : 1437 bytes
+!
+version 12.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+memory-size iomem 5
+no ip icmp rate-limit unreachable
+!
+!
+ip cef
+no ip domain lookup
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip tcp synwait-time 5
+!
+!
+!
+interface FastEthernet0/0
+ description to-R5
+ ip address 10.10.15.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ description to-L2SW (trunk)
+ no ip address
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0.12
+ description to-R2 (VLAN 12)
+ encapsulation dot1Q 12
+ ip address 10.20.12.1 255.255.255.0
+ ip ospf 1 area 0
+!
+interface FastEthernet1/0.13
+ description to-R3 (VLAN 13)
+ encapsulation dot1Q 13
+ ip address 10.20.13.1 255.255.255.0
+ ip ospf 1 area 0
+!
+!
+router ospf 1
+ router-id 1.1.1.1
+ log-adjacency-changes
+ redistribute rip metric 100 subnets
+!
+router rip
+ version 2
+ redistribute ospf 1 metric 3 match internal external 1 external 2
+ passive-interface FastEthernet1/0
+ passive-interface FastEthernet1/0.12
+ passive-interface FastEthernet1/0.13
+ network 10.0.0.0
+ no auto-summary
+!
+no ip http server
+ip forward-protocol nd
+!
+!
+!
+no cdp log mismatch duplex
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ login
+!
+!
+end

@@ -1,0 +1,14 @@
+PC2> show ip
+
+NAME        : PC2[1]
+IP/MASK     : 10.10.152.10/24
+GATEWAY     : 10.10.152.5
+DNS         :
+MAC         : 00:50:79:66:68:04
+LPORT       : 25638
+RHOST:PORT  : 127.0.0.1:25639
+MTU         : 1500
+
+PC2> save
+Saving startup configuration to startup.vpc
+.  done

@@ -1,0 +1,14 @@
+PC4> show ip
+
+NAME        : PC4[1]
+IP/MASK     : 10.30.174.10/24
+GATEWAY     : 10.30.174.7
+DNS         :
+MAC         : 00:50:79:66:68:02
+LPORT       : 25642
+RHOST:PORT  : 127.0.0.1:25643
+MTU         : 1500
+
+PC4> save
+Saving startup configuration to startup.vpc
+.  done
